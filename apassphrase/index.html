@@ -1,48 +1,40 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset='utf-8'>
-    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-    <title>Passphrase Generator</title>
-    <meta name="description" content="A simple application to get a long and memorable passphrase">
-    <meta name="author" content="Tom Watt">
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <link rel='stylesheet' type='text/css' href='main.css'>
-    <script defer type="module" src='main.js'></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generate a passphrase or emoji phrase in your browser with apassphrase, a project by Tom Watt.">
+  <meta name="theme-color" content="#f7f7ef">
+  <title>apassphrase — Tom Watt</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <script type="module" src="./main.js"></script>
 </head>
-
 <body>
-    <header>
-        <h1>Long is strong.</h1>
-        <h1>Strong does not mean hard.</h1>
-    </header>
-    <section>
-        <div>
-            <div class="passphrase" id="passphrase"> </div>
-        </div>
-        <button id="passphraseBtn">Get a Passphrase</button>
-    </section>
-    <section>
-        <div>
-            <div class="emojiphrase" id="emojiphrase"> </div>
-            <div class="emojis" id="emojis"> </div>
-        </div>
-        <button id="emojiphraseBtn">Get a Emojiphrase</button>
-    </section>
-    <section>
-        <h2>History</h2>
-        <p>This application was created as a Go application, with the source code available on <a
-                href="https://github.com/tomowatt/apassphrase" target="_blank" rel="noreferrer">GitHub</a></p>
-        <p>Originally running on Heroku, until they removed the Free plan.</p>
-        <p>So decided to convert it to a Javascript application, that you see today.</p>
-    </section>
-    <footer>
-        <p>Powered by</p>
-        <a href="https://pages.github.com" target="_blank" rel="noreferrer">
-            <img src="../images/github.svg" alt="GitHub Logo">
-        </a>
-    </footer>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap bar">
+    <a class="brand" href="../"><span class="brand-icon" aria-hidden="true">>&#95;</span> tomowatt</a>
+    <nav aria-label="Main navigation"><a href="../#projects">Projects</a><a href="../#writing">Writing</a></nav>
+  </div></header>
+  <main class="wrap tool-page" id="main">
+    <p class="prompt">Browser tool</p>
+    <h1>apassphrase</h1>
+    <p class="intro">Generate a passphrase or an emoji phrase. Both are created locally in your browser.</p>
+    <div class="generator-grid">
+      <article class="project">
+        <h2>Passphrase</h2>
+        <output class="generator-output" id="passphrase" aria-live="polite"></output>
+        <div class="actions"><button class="button primary" id="generate" type="button">Get a passphrase</button><button class="button" id="copy" type="button">Copy</button></div>
+        <p class="tool-status" id="copy-status" role="status"></p>
+      </article>
+      <article class="project">
+        <h2>Emoji phrase</h2>
+        <output class="generator-output" aria-live="polite"><span id="emoji-words"></span><span class="emoji-icons" id="emoji-icons" aria-hidden="true"></span></output>
+        <button class="button primary" id="generate-emoji" type="button">Get an emoji phrase</button>
+      </article>
+    </div>
+    <p class="intro">This project started as a Go app on Heroku before moving to JavaScript. <a href="https://github.com/tomowatt/apassphrase">View the original Go source</a>.</p>
+    <noscript><p>Enable JavaScript to generate phrases.</p></noscript>
+  </main>
 </body>
-
 </html>

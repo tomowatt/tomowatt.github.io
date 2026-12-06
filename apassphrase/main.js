@@ -1,166 +1,53 @@
-import { getAMap, getEmojiDictionaries } from './emoji/emoji.js';
-import { getAWord, getDefaultDictionaries } from './dictionary/dictionary.js';
+import { colours } from './dictionary/colours.js';
+import { animals } from './dictionary/animals.js';
+import { verbs } from './dictionary/verbs.js';
+import { adverbs } from './dictionary/adverbs.js';
+import { adjectives } from './dictionary/adjectives.js';
+import { sports } from './emoji/sports.js';
+import { animals as emojiAnimals } from './emoji/animals.js';
+import { foods } from './emoji/foods.js';
+import { weathers } from './emoji/weathers.js';
 
-// Constants
-const ELEMENT_IDS = {
-  passphrase: 'passphrase',
-  emojiphrase: 'emojiphrase',
-  emojis: 'emojis',
-  passphraseBtn: 'passphraseBtn',
-  emojiphraseBtn: 'emojiphraseBtn'
-};
+const passphrase = document.getElementById('passphrase');
+const emojiWords = document.getElementById('emoji-words');
+const emojiIcons = document.getElementById('emoji-icons');
+const copyStatus = document.getElementById('copy-status');
+const random = new Uint32Array(1);
 
-// Type definitions (for better code maintainability)
-/**
- * @typedef {Object} Dictionary
- * @property {string[]} entries - Array of dictionary entries
- */
-
-/**
- * @typedef {Object} PassphraseData
- * @property {string} passphrase - Generated passphrase
- */
-
-/**
- * @typedef {Object} EmojiphraseData
- * @property {string} emojiphrase - Generated emojiphrase
- * @property {string} emojis - Generated emoji sequence
- */
-
-// DOM Utilities
-/**
- * @param {string} id - Element ID
- * @returns {HTMLElement}
- * @throws {Error} If element is not found
- */
-function getElementById(id) {
-  const element = document.getElementById(id);
-  if (!element) {
-    throw new Error(`Element with ID ${id} not found`);
-  }
-  return element;
+function choose(entries) {
+  const limit = 2 ** 32 - (2 ** 32 % entries.length);
+  do {
+    crypto.getRandomValues(random);
+  } while (random[0] >= limit);
+  return entries[random[0] % entries.length];
 }
 
-/**
- * @param {string} text - Text to display
- * @param {string} id - Element ID
- */
-function updateElementText(text, id) {
-  try {
-    getElementById(id).textContent = text;
-  } catch (error) {
-    console.error(`Failed to update element ${id}:`, error);
-  }
-}
-
-// Core Functions
-/**
- * @returns {string[]} Array of words from dictionaries
- */
-function getPassphraseArray() {
-  try {
-    const dictionaries = getDefaultDictionaries();
-    if (!dictionaries || dictionaries.length === 0) {
-      throw new Error('No dictionaries available');
-    }
-    return dictionaries.map(dict => getAWord(dict));
-  } catch (error) {
-    console.error('Failed to generate passphrase:', error);
-    throw error;
-  }
-}
-
-/**
- * @returns {Record<string, string>} Map of emoji names to icons
- */
-function getEmojiphraseMap() {
-  try {
-    const dictionaries = getEmojiDictionaries();
-    if (!dictionaries || dictionaries.length === 0) {
-      throw new Error('No emoji dictionaries available');
-    }
-    const emojiphraseMap = {};
-    dictionaries.forEach(dict => {
-      const [name, icon] = getAMap(dict);
-      emojiphraseMap[name] = icon;
-    });
-    return emojiphraseMap;
-  } catch (error) {
-    console.error('Failed to generate emojiphrase:', error);
-    throw error;
-  }
-}
-
-// JSON Creation Functions
-/**
- * @param {string[]} passphraseArray - Array of words
- * @returns {string} string
- */
-function createPassphraseJSON(passphraseArray) {
-  return passphraseArray.join('-');
-}
-
-/**
- * @param {Record<string, string>} emojiphraseMap - Map of emoji names to icons
- * @returns {string} JSON string
- */
-function createEmojiphraseJSON(emojiphraseMap) {
-  const nameArray = Object.keys(emojiphraseMap);
-  const iconArray = Object.values(emojiphraseMap);
-  
-  // Convert Unicode escape sequences to actual emoji characters
-  const convertToEmoji = (code) => {
-    if (code.startsWith('U')) {
-      // Convert U0001F3C0 to \u{1F3C0}
-      const hex = code.slice(1).match(/.{1,4}/g).join('');
-      return String.fromCodePoint(parseInt(hex, 16));
-    }
-    return code;
-  };
-
-  const emojiArray = iconArray.map(convertToEmoji);
-  return JSON.stringify({
-    emojiphrase: nameArray.join(' '),
-    emojis: emojiArray.join(' ')
-  });
-}
-
-// Public Functions
-/**
- * Generates and displays a new passphrase
- */
 function generatePassphrase() {
-  try {
-    const passphraseArray = getPassphraseArray();
-    const passphrase = createPassphraseJSON(passphraseArray);
-    updateElementText(passphrase, ELEMENT_IDS.passphrase);
-  } catch (error) {
-    updateElementText('Error generating passphrase', ELEMENT_IDS.passphrase);
-  }
+  passphrase.value = [colours, animals, verbs, adverbs, adjectives]
+    .map(words => choose(words).replace(/\s+/g, ''))
+    .join('-');
+  copyStatus.textContent = '';
 }
 
-/**
- * Generates and displays a new emojiphrase
- */
-function generateEmojiphrase() {
-  try {
-    const emojiphraseMap = getEmojiphraseMap();
-    const json = createEmojiphraseJSON(emojiphraseMap);
-    const data = JSON.parse(json);
-    updateElementText(data.emojiphrase, ELEMENT_IDS.emojiphrase);
-    updateElementText(data.emojis, ELEMENT_IDS.emojis);
-  } catch (error) {
-    updateElementText('Error generating emojiphrase', ELEMENT_IDS.emojiphrase);
-    updateElementText('Error generating emojis', ELEMENT_IDS.emojis);
-  }
+function generateEmojiPhrase() {
+  const entries = [sports, emojiAnimals, foods, weathers]
+    .map(dictionary => Object.entries(choose(dictionary))[0]);
+  emojiWords.textContent = entries.map(([word]) => word).join(' · ');
+  emojiIcons.textContent = entries.map(([, code]) =>
+    code.replace(/U([0-9a-f]{6,8})/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+  ).join(' ');
 }
 
-// Initialize event listeners
-(() => {
+document.getElementById('generate').addEventListener('click', generatePassphrase);
+document.getElementById('generate-emoji').addEventListener('click', generateEmojiPhrase);
+document.getElementById('copy').addEventListener('click', async () => {
   try {
-    getElementById(ELEMENT_IDS.passphraseBtn).addEventListener('click', generatePassphrase);
-    getElementById(ELEMENT_IDS.emojiphraseBtn).addEventListener('click', generateEmojiphrase);
-  } catch (error) {
-    console.error('Failed to initialize event listeners:', error);
+    await navigator.clipboard.writeText(passphrase.value);
+    copyStatus.textContent = 'Copied.';
+  } catch {
+    copyStatus.textContent = 'Select the phrase to copy it manually.';
   }
-})();
+});
+
+generatePassphrase();
+generateEmojiPhrase();

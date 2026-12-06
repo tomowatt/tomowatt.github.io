@@ -1,111 +1,85 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <title>Tom Watt</title>
-    <meta name="Description" content="A simple page about myself and what technologies I use with examples.">
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="monetization" content="$ilp.uphold.com/GkWKwHmJy4eB">
-    <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
-    <link defer rel="stylesheet" type="text/css" href="style.css">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="manifest" href="site.webmanifest">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tom Watt’s projects and writing on automation, infrastructure, and tinkering with software.">
+  <meta name="theme-color" content="#f7f7ef">
+  <meta name="monetization" content="$ilp.uphold.com/GkWKwHmJy4eB">
+  <link rel="stylesheet" href="style.css">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <title>Tom Watt — Projects &amp; writing</title>
 </head>
-
 <body>
-    <div class="tile is-ancestor has-text-centered is-family-code">
-        <div class="tile is-parent is-vertical">
-            <section class="section tile is-child">
-                <h1 class="title">Hello. 👋</h1>
-            </section>
-            <section class="section tile is-child">
-                <h1 class="title">My name is</h1>
-                <h2 class="subtitle">Tom Watt</h2>
-                <h2 class="subtitle">I do computery <i>things</i></h2>
-            </section>
-            <section class="section tile is-child">
-                <h1 class="title">Thing I Built</h1>
-                <ul class="content applications">
-                    <li>
-                        <a href="apassphrase/index.html" target="_blank" rel="noreferrer">apassphrase</a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/tomowatt/cmd20" target="_blank" rel="noreferrer">cmd20</a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/tomowatt/i-am-a-fish" target="_blank"
-                            rel="noreferrer">i-am-a-fish</a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/tomowatt/guessing-game" target="_blank"
-                            rel="noreferrer">guessing-game</a>
-                    </li>
-                </ul>
-            </section>
-            <section class="section tile is-child">
-                <h1 class="title">Automation</h1>
-                <ul class="content automation">
-                    <li>
-                        <a href="https://dev.to/tomowatt/aws-save-costs-with-lambda-12o3" target="_blank"
-                            rel="noreferrer">AWS - Save Costs with Lambda</a>
-                    </li>
-                    <li>
-                        <a href="https://dev.to/tomowatt/tips-for-using-ansible-33ff" target="_blank"
-                            rel="noreferrer">Tips for using Ansible</a>
-                    </li>
-                </ul>
-            </section>
-            <section class="section tile is-child is-hidden">
-                <h1 class="title">Containers</h1>
-                <ul class="content">
-                </ul>
-            </section>
-            <section class="section tile is-child">
-                <h1 class="title">Breaking, Fixing & Tinkering</h1>
-                <ul class="content tinker">
-                    <li>
-                        <a href="https://dev.to/tomowatt/running-an-unity-webgl-game-within-docker-5039" target="_blank"
-                            rel="noreferrer">Running an Unity WebGL game within Docker</a>
-                    </li>
-                    <li>
-                        <a href="https://dev.to/tomowatt/creating-a-k3s-cluster-with-k3sup-multipass-h26"
-                            target="_blank" rel="noreferrer">Creating a k3s Cluster with k3sup & Multipass 💻☸️</a>
-                    </li>
-                </ul>
-            </section>
-            <section class="section tile is-child">
-                <h1 class="title">Thoughts</h1>
-                <ul class="content thoughts">
-                    <li>
-                        <a href="https://dev.to/tomowatt/why-we-need-code-reviews-hg8" target="_blank"
-                            rel="noreferrer">Why we need Code Reviews</a>
-                    </li>
-                    <li>
-                        <a href="https://dev.to/tomowatt/things-i-learnt-migrating-an-application-to-kubernetes-2nlj"
-                            target="_blank" rel="noreferrer">Things I learnt migrating an application to Kubernetes</a>
-                    </li>
-                </ul>
-            </section>
-            <footer class="footer tile is-child has-background-dark">
-                <div class="content has-text-white">
-                    <p>Powered by</p>
-                    <a href="https://pages.github.com" target="_blank" rel="noreferrer">
-                        <img src="images/github.svg" alt="GitHub Logo">
-                    </a>
-                    <a href="https://bulma.io" target="_blank" rel="noreferrer">
-                        <img src="images/bulma.svg" alt="Bulma CSS Logo">
-                    </a>
-                    <a href="https://dev.to/tomowatt" target="_blank" rel="noreferrer">
-                        <img class="dev-badge" src="https://d2fltix0v2e0sb.cloudfront.net/dev-badge.svg"
-                            alt="Tom Watt's DEV Community Profile">
-                    </a>
-                </div>
-            </footer>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="tomowatt, home"><span class="brand-icon" aria-hidden="true">>&#95;</span> tomowatt</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a><a href="#writing">Writing</a><a href="https://github.com/tomowatt">GitHub</a>
+      </nav>
     </div>
-</body>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="intro">
+      <div class="hero-copy">
+        <p class="prompt">Hello. <span aria-hidden="true">👋</span> I’m Tom Watt.</p>
+        <h1 id="intro">I do computery<br><em>things<span>.</span></em></h1>
+        <p class="intro">I’m a tinkerer based in Scotland. This is where I share the things I build and what I learn about automation, infrastructure, and software along the way.</p>
+        <div class="actions"><a class="button primary" href="#projects">Explore projects</a><a class="button" href="#writing">Read my writing</a></div>
+      </div>
+      <div class="terminal-art" aria-hidden="true">
+        <div class="terminal">
+          <div class="terminal-bar"><span class="lights"><i></i><i></i><i></i></span><span>tomowatt ~ shell</span></div>
+          <div class="terminal-body">
+            <p><b>❯</b> whoami<br><span>tomowatt</span></p>
+            <p><b>❯</b> ls ~/workbench<br><span class="terminal-files">projects/ &nbsp; writing/</span></p>
+            <p><b>❯</b> cat interests.txt<br><span>automation · infrastructure<br>breaking, fixing &amp; tinkering</span></p>
+            <p class="terminal-end"><b>❯</b><span class="cursor"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="content-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><h2 id="projects-title">Things I built</h2><a class="text-link" href="https://github.com/tomowatt?tab=repositories">All repositories</a></div>
+      <div class="projects">
+        <article class="project featured">
+          <div class="project-art phrase-art" aria-hidden="true"><span>plum</span><span>otter</span><span>roams</span><span>▍</span></div>
+          <div class="project-copy"><p class="meta">JavaScript · Browser tool</p><h3><a href="apassphrase/index.html">apassphrase</a></h3><p>A browser tool for generating memorable passphrases and emoji phrases.</p><a class="button small" href="apassphrase/index.html">Open generator</a></div>
+        </article>
+        <article class="project">
+          <div class="project-art dice-art" aria-hidden="true"><div><span>❯</span> cmd20<br><strong>20</strong><span class="dice-caption">d20</span></div></div>
+          <div class="project-copy"><p class="meta">Rust · Command line</p><h3><a href="https://github.com/tomowatt/cmd20">cmd20</a></h3><p>Roll dice from your terminal.</p></div>
+        </article>
+        <article class="project compact">
+          <div class="project-copy"><p class="meta">Rust · Experiment</p><h3><a href="https://github.com/tomowatt/i-am-a-fish">i-am-a-fish</a></h3><p>A small Rust program inspired by a favourite scene from Red Dwarf.</p></div>
+        </article>
+        <article class="project compact">
+          <div class="project-copy"><p class="meta">Rust · Command line</p><h3><a href="https://github.com/tomowatt/guessing-game">guessing-game</a></h3><p>A number-guessing game built while learning Rust and Cargo.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section writing" id="writing" aria-labelledby="writing-title">
+      <div class="section-heading"><h2 id="writing-title">Writing</h2><a class="text-link" href="https://dev.to/tomowatt">DEV Community profile</a></div>
+      <div class="article-group"><h3>Automation</h3><ul>
+        <li><a href="https://dev.to/tomowatt/aws-save-costs-with-lambda-12o3">AWS – Save Costs with Lambda</a></li>
+        <li><a href="https://dev.to/tomowatt/tips-for-using-ansible-33ff">Tips for using Ansible</a></li>
+      </ul></div>
+      <div class="article-group"><h3>Breaking, fixing &amp; tinkering</h3><ul>
+        <li><a href="https://dev.to/tomowatt/running-an-unity-webgl-game-within-docker-5039">Running a Unity WebGL game within Docker</a></li>
+        <li><a href="https://dev.to/tomowatt/creating-a-k3s-cluster-with-k3sup-multipass-h26">Creating a k3s cluster with k3sup &amp; Multipass</a></li>
+      </ul></div>
+      <div class="article-group"><h3>Thoughts</h3><ul>
+        <li><a href="https://dev.to/tomowatt/why-we-need-code-reviews-hg8">Why we need Code Reviews</a></li>
+        <li><a href="https://dev.to/tomowatt/things-i-learnt-migrating-an-application-to-kubernetes-2nlj">Things I learnt migrating an application to Kubernetes</a></li>
+      </ul></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap bar"><a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">>&#95;</span> Tom Watt</a><nav aria-label="Profiles"><a href="https://github.com/tomowatt">GitHub</a><a href="https://dev.to/tomowatt">DEV Community</a></nav></div></footer>
+</body>
 </html>
